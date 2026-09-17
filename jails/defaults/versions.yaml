@@ -127,6 +127,7 @@
     cron_flags: "$cron_flags -J 15"
 
 13.3-RELEASE:
+  fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
   rc_conf:
     rpcbind_enable: "NO"
     syslogd_flags: "-ss"
@@ -135,6 +136,7 @@
     cron_flags: "$cron_flags -J 15"
 
 13.4-RELEASE:
+  fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
   rc_conf:
     rpcbind_enable: "NO"
     syslogd_flags: "-ss"
@@ -143,6 +145,7 @@
     cron_flags: "$cron_flags -J 15"
 
 13.5-RELEASE:
+  fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
   rc_conf:
     rpcbind_enable: "NO"
     syslogd_flags: "-ss"
@@ -151,6 +154,7 @@
     cron_flags: "$cron_flags -J 15"
 
 14.0-RELEASE:
+  fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
   rc_conf:
     rpcbind_enable: "NO"
     syslogd_flags: "-ss"
@@ -159,6 +163,7 @@
     cron_flags: "$cron_flags -J 15"
 
 14.1-RELEASE:
+  fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
   rc_conf:
     rpcbind_enable: "NO"
     syslogd_flags: "-ss"
@@ -167,6 +172,7 @@
     cron_flags: "$cron_flags -J 15"
 
 14.2-RELEASE:
+  fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
   rc_conf:
     rpcbind_enable: "NO"
     syslogd_flags: "-ss"
@@ -175,6 +181,7 @@
     cron_flags: "$cron_flags -J 15"
 
 14.3-RELEASE:
+  fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
   rc_conf:
     rpcbind_enable: "NO"
     syslogd_flags: "-ss"
