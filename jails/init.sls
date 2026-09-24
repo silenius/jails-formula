@@ -315,15 +315,20 @@ jail_list:
 {% if cfg.get('write_jail_conf_d_file', False) %}
 {{ jail }}_jail_conf_d:
   file.managed:
-    - name: {{ jails.jail_conf_d[0] | path_join(jail) ~ '.conf' }}
+    - name: {{ jails.jail_conf_d | path_join(jail) ~ '.conf' }}
     - user: root
     - group: wheel
     - mode: 644
+    - makedirs: True
     - contents: |
         # File managed by Saltstack, do not modify!
         {{ jail }} {
         {{ cfg.jail_conf|indent(10) }}
         }
+    - prereq_in:
+      - cmd: {{ jail }}_once_stop
+    - onchanges_in:
+      - cmd: {{ jail }}_start
 {% endif %}
 
 {{ jail }}_once_stop:
@@ -332,9 +337,6 @@ jail_list:
     - cwd: /tmp
     - prereq:
       - file: {{ jail }}_fstab
-      {% if cfg.get('write_jail_conf_d_file', False) %}
-      - file: {{ jail }}_jail_conf_d
-      {% endif %}
     - onlyif:
       - fun: jail.status
         args:
@@ -412,15 +414,11 @@ jail_list:
     - require:
       - cmd: {{ jail }}_stop
 
-{% for conf_d in jails.jail_conf_d|default([]) %}
-
-{{ jail }}_conf_d_{{ conf_d }}:
+{{ jail }}_conf_d:
   file.absent:
     - name: {{ jails.jail_conf_d | path_join(jail) ~ '.conf' }}
     - require:
       - cmd: {{ jail }}_stop
-
-{% endfor %}
 
 {% if cfg.purge_if_absent|default(False) %}
 

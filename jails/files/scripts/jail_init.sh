@@ -1,6 +1,13 @@
 #!/bin/sh
 
-jexec "${JAIL_NAME}" pkg bootstrap
+if TMPDIR=/dev/null ASSUME_ALWAYS_YES=yes \
+    PACKAGESITE=file:///nonexistent \
+    jexec "${JAIL_NAME}" pkg info -x 'pkg(-devel)?$' > /dev/null 2>&1; then
+  echo "===>>> pkg is already installed"
+else
+  echo "===>>> pkg is not installed, bootstrapping ..."
+  jexec "${JAIL_NAME}" pkg bootstrap
+fi
 
 [ -z "${PKG_SALT}" ] && PKG_SALT="$(jexec ${JAIL_NAME} pkg search -q -x '^py.*-salt' | sort -u -t '-' -k3.1n,3.4n -k 1.3n,1.5n | tail -1)"
 
