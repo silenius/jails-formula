@@ -381,8 +381,10 @@ jail_list:
       - PKG_SALT: {{ cfg.salt.pkg|default('') }}
     - require:
       - cmd: {{ jail }}_start
+    {% if not cfg.get('force_init_scripts', False) %}
     - onchanges:
       - file: {{ jail }}_directory
+    {% endif %}
 
 {% endfor %}  # INIT SCRIPTS
 

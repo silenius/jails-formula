@@ -31,6 +31,9 @@ hash_type: sha256
 EOF
 
 jexec "${JAIL_NAME}" << EOF
-service salt_minion start
+if ! service salt_minion status > /dev/null 2>&1; then
+  service salt_minion onestart
+fi
+sleep 5
 pkg audit -F || exit 0
 EOF
