@@ -34,6 +34,6 @@ jexec "${JAIL_NAME}" << EOF
 if ! service salt_minion status > /dev/null 2>&1; then
   service salt_minion onestart
 fi
-sleep 5
+sleep 3
 pkg audit -F || exit 0
 EOF

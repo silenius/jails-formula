@@ -327,7 +327,7 @@ jail_list:
         }
     - prereq_in:
       - cmd: {{ jail }}_once_stop
-    - onchanges_in:
+    - require_in:
       - cmd: {{ jail }}_start
 {% endif %}
 
@@ -350,6 +350,7 @@ jail_list:
   cmd.run:
     - name: service jail onestart {{ jail }}
     - cwd: /tmp
+    - shell: /bin/sh
     - require:
       - file: jail_etc_jail_conf
       - sysrc: jail_list
@@ -357,9 +358,11 @@ jail_list:
     - require_in:
       - cmd: {{ jail }}_freebsd_update_fetch_install
     {% endif %}
-    - onchanges:
-      - file: {{ jail }}_directory
-      - cmd: {{ jail }}_once_stop
+    - onlyif: 
+      - (! jls name | grep {{ jail }} && sysrc -n jail_list|grep -E "(^|\s?){{ jail }}($|\s)") > /dev/null 2>&1 
+#    - onchanges:
+#      - file: {{ jail }}_directory
+#      - cmd: {{ jail }}_once_stop
 
 #####################
 # JAIL INIT SCRIPTS #
