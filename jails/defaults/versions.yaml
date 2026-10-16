@@ -9,7 +9,7 @@
     sendmail_msp_queue_enable: "NO"
     sshd_enable: "YES"
     salt_minion_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 10.4-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -22,7 +22,7 @@
     sendmail_msp_queue_enable: "NO"
     sshd_enable: "YES"
     salt_minion_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 11.2-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -32,7 +32,7 @@
     sendmail_enable: "NONE"
     sshd_enable: "YES"
     salt_minion_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 11.3-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -42,7 +42,7 @@
     sendmail_enable: "NONE"
     sshd_enable: "YES"
     salt_minion_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 11.4-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -52,7 +52,7 @@
     sendmail_enable: "NONE"
     sshd_enable: "YES"
     salt_minion_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 12.0-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -61,7 +61,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 12.1-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -70,7 +70,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 12.2-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -79,7 +79,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 12.3-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -88,7 +88,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 12.4-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -97,7 +97,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 13.0-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -106,7 +106,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 13.1-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -115,7 +115,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 13.2-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -124,7 +124,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 13.3-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -133,7 +133,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 13.4-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -142,7 +142,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 13.5-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -151,7 +151,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 14.0-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -160,7 +160,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 14.1-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -169,7 +169,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 14.2-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -178,7 +178,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 14.3-RELEASE:
   fetch_url: http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64
@@ -187,7 +187,7 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"
 
 14.4-RELEASE:
   rc_conf:
@@ -195,4 +195,4 @@
     syslogd_flags: "-ss"
     sendmail_enable: "NONE"
     sshd_enable: "YES"
-    cron_flags: "$cron_flags -J 15"
+    cron_flags: "-J 15"

@@ -72,10 +72,9 @@ jail_list:
     - onchanges_in:
       - cmd: {{ jail }}_freebsd_update_fetch_install
     {% endif %}
-    - watch_in:
-      - file: jail_etc_jail_conf
     - require_in:
       - file: {{ jail }}_rc_conf
+      - file: jail_etc_jail_conf
 
 {% endfor %}  # SETS
 
@@ -108,6 +107,20 @@ jail_list:
 {% for rc_param, rc_value in cfg.rc_conf.items() %}
 
 {{ jail }}_rc_conf_{{ rc_param }}:
+  cmd.run:
+    - name: sysrc -f {{ cfg.root | path_join('etc', 'rc.conf') }} {{ rc_param }}="{{ rc_value }}"
+    - require_in:
+      - cmd: {{ jail }}_start
+    - require:
+      - file: {{ jail }}_rc_conf
+    #- onchanges:
+    #  - file: {{ jail }}_directory
+    - prereq_in:
+      - cmd: {{ jail }}_once_stop
+    - unless:
+      - sysrc -f {{ cfg.root | path_join('etc', 'rc.conf') }} -v -c {{ rc_param }}="{{ rc_value }}"
+
+  {#
   sysrc.managed:
     - name: {{ rc_param }}
     - value: {{ rc_value }}
@@ -116,10 +129,11 @@ jail_list:
       - cmd: {{ jail }}_start
     - require:
       - file: {{ jail }}_rc_conf
-      - file: {{ jail }}_directory
-    - onchanges:
-      - file: {{ jail }}_directory
-
+    #- onchanges:
+    #  - file: {{ jail }}_directory
+    - prereq_in:
+      - cmd: {{ jail }}_once_stop
+  #}
 {% endfor %}  # RC_CONF
 
 #########################
@@ -139,8 +153,6 @@ jail_list:
     - require_in:
       - cmd: {{ jail }}_start
     - require:
-      - file: {{ jail }}_directory
-    - onchanges:
       - file: {{ jail }}_directory
 
 {% endif %}
