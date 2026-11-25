@@ -13,7 +13,7 @@ fi
 
 jexec "${JAIL_NAME}" << EOF
 pkg install ${PKG_SALT}
-pkg lock -y ${PKG_SALT}
+pkg install $(pkg search -qx "py[0-9]{3}-saltext\.(freebsd|zfs)-.*") 2>/dev/null
 cp /usr/local/etc/salt/minion.sample /usr/local/etc/salt/minion
 mkdir /var/log/salt
 mkdir -p /usr/local/etc/salt/minion.d
