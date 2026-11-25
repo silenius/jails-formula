@@ -9,11 +9,11 @@ else
   jexec "${JAIL_NAME}" pkg bootstrap
 fi
 
-[ -z "${PKG_SALT}" ] && PKG_SALT="$(jexec ${JAIL_NAME} pkg search -q -x '^py.*-salt' | sort -u -t '-' -k3.1n,3.4n -k 1.3n,1.5n | tail -1)"
+[ -z "${PKG_SALT}" ] && PKG_SALT="$(jexec ${JAIL_NAME} pkg search -q -x '^py[0-9]{3}-salt-' | sort -u -t '-' -k3.1n,3.4n -k 1.3n,1.5n | tail -1)"
 
 jexec "${JAIL_NAME}" << EOF
 pkg install ${PKG_SALT}
-pkg install $(pkg search -qx "py[0-9]{3}-saltext\.(freebsd|zfs)-.*") 2>/dev/null
+pkg search -qx "py[0-9]{3}-saltext\.(freebsd|zfs)-" | xargs pkg install -y 
 cp /usr/local/etc/salt/minion.sample /usr/local/etc/salt/minion
 mkdir /var/log/salt
 mkdir -p /usr/local/etc/salt/minion.d
