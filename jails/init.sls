@@ -371,7 +371,7 @@ jail_list:
       - cmd: {{ jail }}_freebsd_update_fetch_install
     {% endif %}
     - onlyif: 
-      - (! jls name | grep {{ jail }} && sysrc -n jail_list|grep -E "(^|\s?){{ jail }}($|\s)") > /dev/null 2>&1 
+      - (! jls name | grep -q {{ jail }} && ( test -z $(sysrc -n jail_list) || sysrc -n jail_list|grep -qE "(^|[[:space:]]){{ jail }}($|[[:space:]])")) > /dev/null 2>&1 
 #    - onchanges:
 #      - file: {{ jail }}_directory
 #      - cmd: {{ jail }}_once_stop
