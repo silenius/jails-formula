@@ -26,10 +26,14 @@ jail_enable:
     - name: jail_enable
     - value: "YES"
 
+{% if jails.rc_conf_jail_list %}
+
 jail_list:
   sysrc.managed:
     - name: jail_list
     - value: "{{ jails.sysrc_jail_list }}"
+
+{% endif %}
 
 {% for jail, cfg in jails.instances.items() %}
 
@@ -365,7 +369,9 @@ jail_list:
     - shell: /bin/sh
     - require:
       - file: jail_etc_jail_conf
+      {% if jails.rc_conf_jail_list %}
       - sysrc: jail_list
+      {% endif %}
     {% if cfg.run_freebsd_update %}
     - require_in:
       - cmd: {{ jail }}_freebsd_update_fetch_install
@@ -419,7 +425,9 @@ jail_list:
     - cwd: /tmp
     - require_in:
       - file: jail_etc_jail_conf
+      {% if jails.rc_conf_jail_list %}
       - sysrc: jail_list
+      {% endif %}
     - onlyif:
       - fun: jail.status
         args:
