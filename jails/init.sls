@@ -64,11 +64,28 @@ jail_list:
 # SETS #
 ########
 
+{{ jail }}_sets_dir:
+  file.directory:
+    - name: {{ jails.cache_dir | path_join(jail.version, 'sets') }}
+    - user: root
+    - group: wheel
+    - mode: 755
+    - makedirs: True
+
 {% for set in cfg.sets %}
+
+{{ jail }}_fetch_set_{{ set }}:
+  cmd.run:
+    - name: fetch {{ cfg.get('fetch_url', 'https://download.freebsd.org/ftp/releases/' ~ cfg.arch).rstrip('/') ~ '/' ~ cfg.version ~ '/' ~ set }} -4 -q -o {{ jails.cache_dir | path_join(jail.version, 'sets', set) }}
+    - cwd: /tmp
+    - unless:
+      - fun: file.file_exists
+        args:
+          - {{ jails.cache_dir | path_join(jail.version, 'sets', set) }}
 
 {{ jail }}_set_{{ set }}:
   cmd.run:
-    - name: fetch {{ cfg.get('fetch_url', 'https://download.freebsd.org/ftp/releases/' ~ cfg.arch).rstrip('/') ~ '/' ~ cfg.version ~ '/' ~ set }} -4 -q -o - | tar -x -C {{ cfg.root }} -f -
+    - name: tar -xf {{ jails.cache_dir | path_join(jail.version, 'sets', set) }} -C {{ cfg.root }} 
     - cwd: /tmp
     - onchanges:
       - file: {{ jail }}_directory
@@ -76,6 +93,8 @@ jail_list:
     - onchanges_in:
       - cmd: {{ jail }}_freebsd_update_fetch_install
     {% endif %}
+    - require:
+      - cmd: {{ jail }}_fetch_set_{{ set }}
     - require_in:
       - file: {{ jail }}_rc_conf
       - file: jail_etc_jail_conf
