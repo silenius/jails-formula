@@ -66,7 +66,7 @@ jail_list:
 
 {{ jail }}_sets_dir:
   file.directory:
-    - name: {{ jails.cache_dir | path_join(jail.version, 'sets') }}
+    - name: {{ jails.cache_dir | path_join(cfg.version, 'sets') }}
     - user: root
     - group: wheel
     - mode: 755
@@ -76,16 +76,16 @@ jail_list:
 
 {{ jail }}_fetch_set_{{ set }}:
   cmd.run:
-    - name: fetch {{ cfg.get('fetch_url', 'https://download.freebsd.org/ftp/releases/' ~ cfg.arch).rstrip('/') ~ '/' ~ cfg.version ~ '/' ~ set }} -4 -q -o {{ jails.cache_dir | path_join(jail.version, 'sets', set) }}
+    - name: fetch {{ cfg.get('fetch_url', 'https://download.freebsd.org/ftp/releases/' ~ cfg.arch).rstrip('/') ~ '/' ~ cfg.version ~ '/' ~ set }} -4 -q -o {{ jails.cache_dir | path_join(cfg.version, 'sets', set) }}
     - cwd: /tmp
     - unless:
       - fun: file.file_exists
         args:
-          - {{ jails.cache_dir | path_join(jail.version, 'sets', set) }}
+          - {{ jails.cache_dir | path_join(cfg.version, 'sets', set) }}
 
 {{ jail }}_set_{{ set }}:
   cmd.run:
-    - name: tar -xf {{ jails.cache_dir | path_join(jail.version, 'sets', set) }} -C {{ cfg.root }} 
+    - name: tar -xf {{ jails.cache_dir | path_join(cfg.version, 'sets', set) }} -C {{ cfg.root }} 
     - cwd: /tmp
     - onchanges:
       - file: {{ jail }}_directory
