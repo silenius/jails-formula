@@ -78,6 +78,8 @@ jail_list:
   cmd.run:
     - name: fetch {{ cfg.get('fetch_url', 'https://download.freebsd.org/ftp/releases/' ~ cfg.arch).rstrip('/') ~ '/' ~ cfg.version ~ '/' ~ set }} -4 -q -o {{ jails.cache_dir | path_join(cfg.version, 'sets', set) }}
     - cwd: /tmp
+    - require:
+      - file: {{ jail }}_sets_dir
     - unless:
       - fun: file.file_exists
         args:
